@@ -75,6 +75,8 @@
     border-radius:0 0 16px 16px;display:flex;flex-direction:column;gap:1rem;
   }
   .panel__pad p{margin:0;color:var(--muted);font-size:.95rem}
+  .ship-note{background:var(--green-soft);color:var(--ink)!important;border-radius:12px;padding:.8rem .9rem;font-size:.92rem;line-height:1.45;text-align:center}
+  .ship-note strong{color:var(--green-deep)}
 
   /* ---------- SCHEDINE ---------- */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
@@ -163,12 +165,7 @@
     <div class="exp" id="exp-buy">
       <button class="btn btn--primary" type="button" data-exp aria-expanded="false">Acquista dal mio link <span class="chev">⌄</span></button>
       <div class="panel"><div class="panel__clip"><div class="panel__pad">
-        <p>Oltre 700 prodotti di cosmesi botanica: viso, corpo, capelli, make-up e profumi. Tu scegli, io ti consiglio la routine giusta e ti seguo prima e dopo l'acquisto.</p>
-        <ul class="list">
-          <li><span class="ic">✓</span> Consigli personalizzati su viso, corpo e capelli</li>
-          <li><span class="ic">✓</span> Novità, anteprime e promozioni dedicate a te</li>
-          <li><span class="ic">✓</span> Spedizione a casa, pagamenti gestiti dall'azienda</li>
-        </ul>
+        <p class="ship-note"><strong>Spedizione gratuita</strong> per ogni ordine sopra i <strong>35&nbsp;€</strong> — e ricevi anche <strong>campioni in omaggio</strong>. 🎁</p>
         <a class="btn btn--primary btn--sm" id="shopBtn" href="#" target="_blank" rel="noopener">Sfoglia e ordina →</a>
       </div></div></div>
     </div>
