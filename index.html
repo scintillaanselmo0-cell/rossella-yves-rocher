@@ -117,6 +117,27 @@
   .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:500}
   .credit{font-size:.72rem;letter-spacing:.08em;color:#3c4432;text-shadow:0 1px 1px rgba(255,255,255,.5)}
   .credit a{color:var(--gold);text-decoration:none;font-weight:700}
+  /* ---------- CATALOGHI DEL MOMENTO ---------- */
+  .cat-list{display:flex;flex-direction:column;gap:.7rem}
+  .cat{
+    display:flex;align-items:center;gap:.85rem;text-decoration:none;
+    padding:.9rem 1rem;border-radius:14px;background:var(--surface);
+    border:1px solid var(--line);color:var(--ink);
+    transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
+  }
+  .cat:active{transform:translateY(1px)}
+  .cat:hover{border-color:var(--green-soft);box-shadow:0 10px 24px -16px color-mix(in srgb,var(--green) 70%,transparent)}
+  .cat__ic{
+    flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:var(--green-soft);color:var(--green-deep);
+  }
+  .cat__ic svg{width:21px;height:21px}
+  .cat.is-xmas .cat__ic{background:var(--rose-soft);color:var(--rose-deep)}
+  .cat__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+  .cat__txt b{font-weight:600;font-size:.98rem;line-height:1.2}
+  .cat__txt small{color:var(--muted);font-size:.78rem}
+  .cat__go{flex:0 0 auto;color:var(--gold);font-size:1.15rem;line-height:1}
+
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,6 +201,9 @@
 
   </div>
 
+  <h3 class="section-title" id="catTitle">Cataloghi del momento</h3>
+  <div class="cat-list" id="catList"></div>
+
   <h3 class="section-title">Domande frequenti</h3>
   <div class="faq">
     <details><summary>Devo pagare qualcosa per iniziare?</summary><p>No. Diventare Consulente di Bellezza è gratuito e senza vincoli: non devi anticipare denaro né fare ordini obbligatori.</p></details>
@@ -203,7 +227,15 @@ const CONFIG = {
   instagram: "yvesrocher_rossella",
   tiktok: "rdb_yvesrocher",
   email: "rosselladibiase03@gmail.com",
-  messaggioWhatsapp: "Ciao Rossella! Ho visto la tua pagina e vorrei saperne di più 🌸"
+  messaggioWhatsapp: "Ciao Rossella! Ho visto la tua pagina e vorrei saperne di più 🌸",
+
+  // CATALOGHI DEL MOMENTO — aggiungi/togli/modifica le voci qui.
+  // "xmas: true" dà il tocco natalizio (icona rosa). "nota" è facoltativa.
+  cataloghi: [
+    { titolo: "Catalogo di Natale",   nota: "Idee regalo e novità delle feste", link: "https://album.yvesrocher.it/2026/natale/catalogo-di-natale/?page=1", xmas: true },
+    { titolo: "Catalogo 15",          nota: "Il catalogo del momento",           link: "https://album.yvesrocher.it/2026/catalogo-15/catalogo-15/?page=1" },
+    { titolo: "Hall of Fame",         nota: "I best seller Yves Rocher",          link: "https://album.yvesrocher.it/2026/catalogo-15/hall-of-fame/?page=1" }
+  ]
 };
 /* ================================================ */
 (function(){
@@ -218,6 +250,26 @@ const CONFIG = {
   else { $("#ttChip").remove(); }
   if (CONFIG.email){ $("#mailChip").href = "mailto:" + CONFIG.email; }
   else { $("#mailChip").remove(); }
+
+  // Cataloghi del momento (render dall'array CONFIG.cataloghi)
+  const catList = $("#catList");
+  const bookIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v4H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>';
+  if (catList && Array.isArray(CONFIG.cataloghi) && CONFIG.cataloghi.length){
+    CONFIG.cataloghi.forEach(c=>{
+      const a=document.createElement("a");
+      a.className="cat"+(c.xmas?" is-xmas":"");
+      a.href=c.link; a.target="_blank"; a.rel="noopener";
+      a.innerHTML='<span class="cat__ic">'+bookIcon+'</span>'+
+        '<span class="cat__txt"><b></b>'+(c.nota?'<small></small>':'')+'</span>'+
+        '<span class="cat__go">→</span>';
+      a.querySelector("b").textContent=c.titolo;
+      if(c.nota) a.querySelector("small").textContent=c.nota;
+      catList.appendChild(a);
+    });
+  } else if (catList){
+    const t=$("#catTitle"); if(t) t.remove();
+    catList.remove();
+  }
 
   // accordion: ogni pannello esce dal proprio tasto
   document.querySelectorAll("[data-exp]").forEach(btn=>{
